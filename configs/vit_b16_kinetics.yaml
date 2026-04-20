@@ -1,0 +1,52 @@
+# DCA-ViT-B/16 pre-training on Kinetics-400
+# ==========================================
+# Reproduces the main experiment: Table 1 OOD robustness (ViT-B/16)
+# Single-GPU friendly starting config. Increase batch size if your GPU allows it.
+
+model:
+  name: vit_base_patch16_224
+  num_classes: 0          # 0 = no classification head during pre-training
+  use_full_proj: false    # diagonal P_c (efficient default)
+  gate_temperature: 1.0
+  use_flash: true         # enable FlashAttention for speed
+  collect_subspaces: true
+
+data:
+  video_root: ./OpenMMLab___Kinetics-400/sample/video
+  delta_min: 8
+  delta_max: 64
+  img_size: 224
+
+training:
+  epochs: 100
+  warmup_epochs: 10
+  batch_size: 16
+  num_workers: 4
+  base_lr: 1.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 0.05
+  causal_proj_lr_scale: 2.0
+  max_grad_norm: 1.0
+  use_amp: true
+  amp_dtype: bfloat16
+
+loss:
+  lambda_align: 1.0
+  lambda_repel: 0.5
+  lambda_dag: 0.01
+  feature_pool: cls
+  use_proto_loss: true
+  proto_weight: 0.5
+  proto_dim: 256
+  proto_temp: 0.07
+
+checkpoint:
+  output_dir: ./checkpoints/vit_b16_kinetics
+  save_every: 10
+  log_every: 50
+
+evaluation:
+  # Fine-tune on ImageNet-1K after pre-training (linear probe or full fine-tune)
+  imagenet_root: /data/imagenet
+  ood_root: /data/ood_benchmarks   # should contain imagenet-a/, imagenet-r/, etc.
+  spurious_root: /data/spurious    # should contain waterbirds/, celeba/

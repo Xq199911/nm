@@ -1,0 +1,45 @@
+# DCA-ViT-L/14 pre-training on Kinetics-400
+# ==========================================
+# Larger model. On a single GPU this is usually for debugging or very small batch runs.
+
+model:
+  name: vit_large_patch14_224
+  num_classes: 0
+  use_full_proj: false
+  gate_temperature: 1.0
+  use_flash: true
+  collect_subspaces: true
+
+data:
+  video_root: ./OpenMMLab___Kinetics-400/sample/video
+  delta_min: 8
+  delta_max: 64
+  img_size: 224
+
+training:
+  epochs: 100
+  warmup_epochs: 10
+  batch_size: 4
+  num_workers: 4
+  base_lr: 5.0e-5
+  min_lr: 1.0e-6
+  weight_decay: 0.05
+  causal_proj_lr_scale: 2.0
+  max_grad_norm: 1.0
+  use_amp: true
+  amp_dtype: bfloat16
+
+loss:
+  lambda_align: 1.0
+  lambda_repel: 0.5
+  lambda_dag: 0.01
+  feature_pool: cls
+  use_proto_loss: true
+  proto_weight: 0.5
+  proto_dim: 256
+  proto_temp: 0.07
+
+checkpoint:
+  output_dir: ./checkpoints/vit_l14_kinetics
+  save_every: 10
+  log_every: 50

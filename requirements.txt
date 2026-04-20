@@ -1,0 +1,19 @@
+# Core
+torch>=2.1.0
+torchvision>=0.16.0
+timm>=0.9.0
+
+# Video decoding (preferred — fast)
+decord>=0.6.0
+
+# Data / evaluation
+numpy>=1.24.0
+pandas>=2.0.0
+Pillow>=10.0.0
+PyYAML>=6.0
+
+# Visualisation
+matplotlib>=3.7.0
+
+# Optional: Weights & Biases logging
+# wandb>=0.16.0

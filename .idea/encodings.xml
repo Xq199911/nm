@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/PROJECT_GUIDE.md" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/configs/ablation_base.yaml" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/configs/vit_b16_kinetics.yaml" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/configs/vit_b16_kinetics_full.yaml" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/configs/vit_l14_kinetics.yaml" charset="GBK" />
+    <file url="file://D:/soft install/Anaconda/envs/dca/Lib/site-packages/yaml/reader.py" charset="GBK" />
+  </component>
+</project>
